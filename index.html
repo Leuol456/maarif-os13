@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAARIF_INTEL//OS</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        /* BASE THEME (DARK) */
+        :root { 
+          --bg: #000000; 
+          --text: #ffffff; 
+          --border: #ffffff; 
+          --accent: #333333;
+          --invert-filter: invert(0);
+        }
+
+        /* LIGHT THEME OVERRIDE */
+        .light-ui {
+          --bg: #ffffff;
+          --text: #000000;
+          --border: #000000;
+          --accent: #eeeeee;
+          --invert-filter: invert(1);
+        }
+
+        body, html { margin: 0; padding: 0; height: 100vh; background: var(--bg); font-family: 'Helvetica', sans-serif; overflow: hidden; transition: background 0.5s; }
+
+        /* MAP & OVERLAYS */
+        #map { position: absolute; width: 100%; height: 100%; z-index: 1; transition: filter 0.5s; background: #000; }
+        .sat-mode { filter: brightness(0.7) contrast(1.2); }
+        .light-mode { filter: brightness(1) contrast(1); }
+
+        .scanline { position: absolute; width: 100%; height: 100%; background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%); z-index: 2; background-size: 100% 4px; pointer-events: none; }
+
+        /* CROSSHAIR */
+        .ch-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 5; pointer-events: none; }
+        .ch-v { width: 1px; height: 40px; background: var(--border); opacity: 0.6; }
+        .ch-h { width: 40px; height: 1px; background: var(--border); opacity: 0.6; position: absolute; top: 20px; left: -20px; }
+
+        /* UI ELEMENTS */
+        #ui-layer { position: absolute; z-index: 10; width: 100%; height: 100%; pointer-events: none; color: var(--text); }
+        button, input { pointer-events: auto; font-family: monospace; transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* LOGO & HEADER */
+        .card-header { display: flex; align-items: center; gap:
